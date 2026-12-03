@@ -1,0 +1,22 @@
+# Backend build
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+
+# Logs / temp
+*.log
+tmp/
+mysql_data/
+mysql_backup/
+
+# Secrets (usa .env.example; el .env real NO se sube)
+.env
+
+# OS
+.DS_Store
+Thumbs.db

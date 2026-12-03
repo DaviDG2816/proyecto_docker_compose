@@ -1,0 +1,11 @@
+# Normalizar finales de línea
+* text=auto eol=lf
+
+# Windows batch siempre CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Shell scripts + Maven wrapper siempre LF
+*.sh text eol=lf
+mvnw text eol=lf
+mvnw text=auto eol=lf

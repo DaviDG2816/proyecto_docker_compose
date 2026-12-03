@@ -1,0 +1,11 @@
+# ============================================================
+# Override para Continuous Deployment (CD).
+# En el taller se REEMPLAZA `build` por `image` del backend.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.cd.yml pull|up -d
+# ============================================================
+name: test15b-fullstack
+
+services:
+  test15b:
+    image: ${DOCKER_USERNAME}/backend-spring:latest   # Promo A: backend-spring
+    build: !reset null                                # quitar build local
