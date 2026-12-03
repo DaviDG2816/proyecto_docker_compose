@@ -4,6 +4,7 @@ import java.io.Serializable;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "prueba")
 @NamedQuery(name = "Prueba.findAll", query = "SELECT p FROM Prueba p")
 public class Prueba implements Serializable {
 	private static final long serialVersionUID = 1L;

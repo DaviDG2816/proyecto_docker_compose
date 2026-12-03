@@ -22,7 +22,7 @@ public class testController {
 	}
 
 	@GetMapping(value = "/saludar")
-	public String hello(@RequestParam String nombre) {
+	public String hello(@RequestParam(defaultValue = "") String nombre) {
 		return "hola" + nombre;
 	}
 
