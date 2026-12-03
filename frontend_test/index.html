@@ -3,102 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>test15b — Panel Backend</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Frontend Spring Boot</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #0f4c81;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .contenedor {
+            background-color: #ffffff;
+            color: #333333;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #0f4c81;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: #0a355c;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        section {
+            border-top: 1px solid #e0e0e0;
+            padding: 16px 0;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            padding: 8px;
+            width: 31%;
+            min-width: 140px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        button {
+            background-color: #0f4c81;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        button:hover {
+            background-color: #0a355c;
+        }
+
+        p {
+            min-height: 1.2em;
+            font-weight: bold;
+            color: #0a355c;
+        }
+
+        ul {
+            padding-left: 20px;
+            word-break: break-all;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+    </style>
 </head>
 <body>
-    <main class="container">
-        <header class="topbar">
-            <div>
-                <h1>test15b</h1>
-                <p class="subtitle">Panel sencillo para los endpoints del backend Spring Boot</p>
-            </div>
-            <div class="status-group">
-                <span id="status-badge" class="badge badge-pending">Verificando...</span>
-                <button id="btn-check-all" type="button" class="btn btn-secondary">Actualizar todo</button>
-            </div>
-        </header>
 
-        <section class="api-bar" aria-label="Configuración de conexión">
-            <label for="api-base">URL del backend (vacío = proxy Nginx):</label>
-            <input id="api-base" type="text" placeholder="Ej. http://localhost:8090" autocomplete="off">
+    <div class="contenedor">
+        <h1>Consumo API Spring Boot</h1>
+
+        <section>
+            <h2>Saludar</h2>
+            <input type="text" id="nombre" placeholder="Ingrese el nombre">
+            <button onclick="saludar()">Probar /saludar</button>
+            <p id="resultadoSaludo"></p>
         </section>
 
-        <section class="grid" aria-label="Pruebas rápidas">
-            <article class="card">
-                <div class="card-head">
-                    <h2>Saludo</h2>
-                    <code>GET /saludar</code>
-                </div>
-                <p id="out-saludar" class="result-box muted">Sin consultar</p>
-                <button type="button" class="btn" data-endpoint="/saludar" data-target="out-saludar">Consultar saludo</button>
-            </article>
-
-            <article class="card">
-                <div class="card-head">
-                    <h2>Conectividad</h2>
-                    <code>GET /ping</code>
-                </div>
-                <p id="out-ping" class="result-box muted">Sin consultar</p>
-                <button type="button" class="btn" data-endpoint="/ping" data-target="out-ping">Hacer ping</button>
-            </article>
-
-            <article class="card">
-                <div class="card-head">
-                    <h2>Despliegue continuo</h2>
-                    <code>GET /test_cd</code>
-                </div>
-                <p id="out-test-cd" class="result-box muted">Sin consultar</p>
-                <button type="button" class="btn" data-endpoint="/test_cd" data-target="out-test-cd">Probar CD</button>
-            </article>
+        <section>
+            <h2>Saludo</h2>
+            <button onclick="saludo()">Probar /saludo</button>
+            <p id="resultadoSaludo2"></p>
         </section>
 
-        <section class="card">
-            <div class="card-head">
-                <h2>Sumar dos números</h2>
-                <code>GET /sumar?numero1=&amp;numero2=</code>
-            </div>
-            <form id="form-sumar" class="sum-form">
-                <label class="field">
-                    <span>Número 1</span>
-                    <input id="numero1" name="numero1" type="number" step="1" value="5" required>
-                </label>
-                <span class="operator" aria-hidden="true">+</span>
-                <label class="field">
-                    <span>Número 2</span>
-                    <input id="numero2" name="numero2" type="number" step="1" value="7" required>
-                </label>
-                <button id="btn-sumar" type="submit" class="btn">Calcular</button>
-            </form>
-            <p id="out-sumar" class="result-box muted">Ingresa dos enteros y presiona Calcular</p>
+        <section>
+            <h2>Formalizar</h2>
+            <button onclick="formalizar()">Probar /formalizar</button>
+            <p id="resultadoFormalizar"></p>
         </section>
 
-        <section class="card">
-            <div class="card-head card-head-row">
-                <div>
-                    <h2>Registros en base de datos (<code>prueba</code>)</h2>
-                    <code>GET /lista</code>
-                </div>
-                <div class="table-actions">
-                    <span id="estado" class="muted"></span>
-                    <button id="recargar" type="button" class="btn btn-secondary">Recargar</button>
-                </div>
-            </div>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>pru_id</th>
-                            <th>pru_desc</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista"></tbody>
-                </table>
-            </div>
+        <section>
+            <h2>Prueba CD</h2>
+            <button onclick="testCd()">Probar /test_cd</button>
+            <p id="resultadoCd"></p>
         </section>
-    </main>
 
-    <script src="app.js"></script>
+        <section>
+            <h2>Par o Impar</h2>
+            <input type="number" id="numero" placeholder="Ingrese número">
+            <button onclick="parImpar()">Calcular</button>
+            <p id="resultadoCalculo"></p>
+        </section>
+
+        <section>
+            <h2>Sumar tres números</h2>
+            <input type="number" id="numero1" placeholder="Número 1">
+            <input type="number" id="numero2" placeholder="Número 2">
+            <input type="number" id="numero3" placeholder="Número 3">
+            <br>
+            <button onclick="sumar()">Sumar</button>
+            <p id="resultadoSuma"></p>
+        </section>
+
+        <section>
+            <h2>Lista desde base de datos</h2>
+            <button onclick="listar()">Consultar /lista</button>
+            <ul id="listaDatos"></ul>
+        </section>
+    </div>
+
+    <script>
+        const API_URL = "/api";
+
+        function consultarTexto(ruta, elementoId, prefijo = "") {
+            fetch(`${API_URL}${ruta}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById(elementoId).innerText = prefijo + data;
+                })
+                .catch(error => {
+                    document.getElementById(elementoId).innerText = `Error al consumir ${ruta}`;
+                    console.error(error);
+                });
+        }
+
+        function saludar() {
+            const nombre = encodeURIComponent(document.getElementById("nombre").value);
+            consultarTexto(`/saludar?nombre=${nombre}`, "resultadoSaludo");
+        }
+
+        function saludo() {
+            consultarTexto("/saludo", "resultadoSaludo2");
+        }
+
+        function formalizar() {
+            consultarTexto("/formalizar", "resultadoFormalizar");
+        }
+
+        function testCd() {
+            consultarTexto("/test_cd", "resultadoCd");
+        }
+
+        function parImpar() {
+            const numero = encodeURIComponent(document.getElementById("numero").value);
+            consultarTexto(`/parimpar?numero=${numero}`, "resultadoCalculo");
+        }
+
+        function sumar() {
+            const numero1 = encodeURIComponent(document.getElementById("numero1").value);
+            const numero2 = encodeURIComponent(document.getElementById("numero2").value);
+            const numero3 = encodeURIComponent(document.getElementById("numero3").value);
+            consultarTexto(
+                `/sumar?numero1=${numero1}&numero2=${numero2}&numero3=${numero3}`,
+                "resultadoSuma",
+                "Resultado: "
+            );
+        }
+
+        function listar() {
+            fetch(`${API_URL}/lista`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const lista = document.getElementById("listaDatos");
+                    lista.innerHTML = "";
+
+                    data.forEach(item => {
+                        const li = document.createElement("li");
+                        li.textContent = JSON.stringify(item);
+                        lista.appendChild(li);
+                    });
+                })
+                .catch(error => {
+                    console.error(error);
+                    document.getElementById("listaDatos").innerHTML = "<li>Error al consumir /lista</li>";
+                });
+        }
+    </script>
+
 </body>
 </html>
