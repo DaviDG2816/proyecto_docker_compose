@@ -88,18 +88,18 @@ class TestControllerTest {
 	void listaDevuelveRegistros() throws Exception {
 		Prueba p1 = new Prueba();
 		p1.setPruId(1);
-		p1.setPruDesc("test1");
+		p1.setPruDesc("papa");
 		Prueba p2 = new Prueba();
 		p2.setPruId(2);
-		p2.setPruDesc("test2");
+		p2.setPruDesc("yuca");
 
 		when(pruebaService.listPrueba()).thenReturn(List.of(p1, p2));
 
 		mockMvc.perform(get("/lista"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].pruId").value(1))
-				.andExpect(jsonPath("$[0].pruDesc").value("test1"))
+				.andExpect(jsonPath("$[0].pruDesc").value("papa"))
 				.andExpect(jsonPath("$[1].pruId").value(2))
-				.andExpect(jsonPath("$[1].pruDesc").value("test2"));
+				.andExpect(jsonPath("$[1].pruDesc").value("yuca"));
 	}
 }

@@ -37,6 +37,15 @@ public class testController {
 	}
 
 	@GetMapping(value = "/parimpar")
+	public String EdadParOimpar(@RequestParam int numero) {
+		if (numero % 2 == 0) {
+			return "numero par";
+		} else {
+			return "numero impar";
+		}
+	}
+
+	@GetMapping(value = "/parimpar")
 	public String parImpar(@RequestParam int numero) {
 		if (numero % 2 == 0) {
 			return "numero par";
@@ -57,4 +66,5 @@ public class testController {
 	public List<Prueba> getTesting() {
 		return services.listPrueba();
 	}
+
 }

@@ -6,4 +6,4 @@ CREATE TABLE IF NOT EXISTS prueba (
     pru_desc VARCHAR(250) NOT NULL
 );
 
-INSERT INTO prueba (pru_desc) VALUES ('test1'), ('test2');
+INSERT INTO prueba (pru_desc) VALUES ('papa'), ('yuca');
