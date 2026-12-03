@@ -4,5 +4,5 @@
 # Este archivo permite usar `-f docker-compose.cd.yml` explícitamente.
 services:
   backend:
-    image: ${DOCKER_USERNAME:-daviddevelop}/backend-spring:latest
+    image: ${DOCKER_USERNAME:-daviddevelop}/backend_spring:latest
     build: !reset null

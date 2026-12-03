@@ -32,10 +32,10 @@ jobs:
           password: ${{ secrets.DOCKER_TOKEN }}
 
       - name: Construir imagen Docker
-        run: docker build -t daviddevelop/backend-spring:latest .
+        run: docker build -t daviddevelop/backend_spring:latest .
 
       - name: Publicar imagen en Docker Hub
-        run: docker push daviddevelop/backend-spring:latest
+        run: docker push daviddevelop/backend_spring:latest
 
   deploy-backend:
     needs: build-backend
