@@ -46,6 +46,6 @@ jobs:
       - name: Actualizar contenedor backend
         run: |
           $env:Path += ";C:\Program Files\Docker\Docker\resources\bin"
-          cd "C:\Deploy\Parcial"
+          cd "C:\Users\juand\Desktop\Archivos U\Kellyn\Despliegues\Parcial"
           docker compose pull backend
-          docker compose up -d backend
+          docker compose up -d --no-build backend
