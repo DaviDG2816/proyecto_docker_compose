@@ -3,28 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>test15b - Lista de prueba</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 2rem; background: #f7f7f7; color: #222; }
-        h1 { color: #333; }
-        table { border-collapse: collapse; margin-top: 1rem; background: #fff; }
-        th, td { border: 1px solid #ccc; padding: 0.5rem 1rem; text-align: left; }
-        th { background: #e9e9e9; }
-        button { padding: 0.5rem 1rem; cursor: pointer; }
-        #estado { margin-top: 0.75rem; color: #666; }
-    </style>
+    <title>test15b — Panel Backend</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Lista de prueba (tabla <code>prueba</code>)</h1>
-    <button id="recargar" type="button">Recargar</button>
-    <div id="estado"></div>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <h1>test15b</h1>
+                <p class="subtitle">Panel sencillo para los endpoints del backend Spring Boot</p>
+            </div>
+            <div class="status-group">
+                <span id="status-badge" class="badge badge-pending">Verificando...</span>
+                <button id="btn-check-all" type="button" class="btn btn-secondary">Actualizar todo</button>
+            </div>
+        </header>
 
-    <table>
-        <thead>
-            <tr><th>pru_id</th><th>pru_desc</th></tr>
-        </thead>
-        <tbody id="lista"></tbody>
-    </table>
+        <section class="api-bar" aria-label="Configuración de conexión">
+            <label for="api-base">URL del backend (vacío = proxy Nginx):</label>
+            <input id="api-base" type="text" placeholder="Ej. http://localhost:8090" autocomplete="off">
+        </section>
+
+        <section class="grid" aria-label="Pruebas rápidas">
+            <article class="card">
+                <div class="card-head">
+                    <h2>Saludo</h2>
+                    <code>GET /saludar</code>
+                </div>
+                <p id="out-saludar" class="result-box muted">Sin consultar</p>
+                <button type="button" class="btn" data-endpoint="/saludar" data-target="out-saludar">Consultar saludo</button>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <h2>Conectividad</h2>
+                    <code>GET /ping</code>
+                </div>
+                <p id="out-ping" class="result-box muted">Sin consultar</p>
+                <button type="button" class="btn" data-endpoint="/ping" data-target="out-ping">Hacer ping</button>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <h2>Despliegue continuo</h2>
+                    <code>GET /test_cd</code>
+                </div>
+                <p id="out-test-cd" class="result-box muted">Sin consultar</p>
+                <button type="button" class="btn" data-endpoint="/test_cd" data-target="out-test-cd">Probar CD</button>
+            </article>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Sumar dos números</h2>
+                <code>GET /sumar?numero1=&amp;numero2=</code>
+            </div>
+            <form id="form-sumar" class="sum-form">
+                <label class="field">
+                    <span>Número 1</span>
+                    <input id="numero1" name="numero1" type="number" step="1" value="5" required>
+                </label>
+                <span class="operator" aria-hidden="true">+</span>
+                <label class="field">
+                    <span>Número 2</span>
+                    <input id="numero2" name="numero2" type="number" step="1" value="7" required>
+                </label>
+                <button id="btn-sumar" type="submit" class="btn">Calcular</button>
+            </form>
+            <p id="out-sumar" class="result-box muted">Ingresa dos enteros y presiona Calcular</p>
+        </section>
+
+        <section class="card">
+            <div class="card-head card-head-row">
+                <div>
+                    <h2>Registros en base de datos (<code>prueba</code>)</h2>
+                    <code>GET /lista</code>
+                </div>
+                <div class="table-actions">
+                    <span id="estado" class="muted"></span>
+                    <button id="recargar" type="button" class="btn btn-secondary">Recargar</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>pru_id</th>
+                            <th>pru_desc</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
     <script src="app.js"></script>
 </body>
