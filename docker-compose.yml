@@ -1,7 +1,3 @@
-# ============================================================
-# PROMO A - taller Docker Compose - CI - CD (bloques exactos)
-# Secrets en .env (MYSQL_ROOT_PASSWORD, MYSQL_PASSWORD, DOCKER_USERNAME)
-# ============================================================
 services:
   mysql-db:
     image: mysql:8.0
@@ -53,7 +49,6 @@ networks:
     driver: bridge
   red-data:
     driver: bridge
-    internal: true
 
 volumes:
   mysql_data:
