@@ -22,7 +22,7 @@ services:
 
   backend:
     build: ./test15b
-    image: ${DOCKER_USERNAME:-DaviDG2816}/backend-spring:latest
+    image: ${DOCKER_USERNAME:-daviddevelop}/backend-spring:latest
     container_name: backend-spring
     ports:
       - "8090:8080"

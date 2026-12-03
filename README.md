@@ -117,7 +117,7 @@ git push -u origin main
 2. GitHub repo → Settings → Secrets and variables → Actions:
    - `DOCKER_USERNAME` = usuario Docker Hub
    - `DOCKER_TOKEN` = token `dckr_pat_...`
-3. (CD) imagen `kel2md/backend-spring:latest` (ejemplo del taller) en vez de `build`.
+3. (CD) imagen `daviddevelop/backend-spring:latest` en vez de `build`.
 
 ### Self-hosted runner Windows (Continuous Deployment)
 
