@@ -50,4 +50,12 @@ public class PruebaController {
     public String ping() {
         return "pong";
     }
+
+    /**
+     * GET /test_cd -> endpoint de prueba final de Continuous Deployment.
+     */
+    @GetMapping("/test_cd")
+    public String cd() {
+        return "Hola desde CD";
+    }
 }
