@@ -1,8 +1,0 @@
-# CD (opcional). En la guía se REEMPLAZA `build` por `image` en backend.
-# Mi docker-compose.yml ya tiene `image` + `build`; este override solo fuerza la imagen Docker Hub.
-# `docker compose pull backend` + `docker compose up -d backend` funcionan sobre `docker-compose.yml`.
-# Este archivo permite usar `-f docker-compose.cd.yml` explícitamente.
-services:
-  backend:
-    image: ${DOCKER_USERNAME:-daviddevelop}/backend_spring:latest
-    build: !reset null
