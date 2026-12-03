@@ -1,11 +1,8 @@
-# ============================================================
-# Override para Continuous Deployment (CD).
-# En el taller se REEMPLAZA `build` por `image` del backend.
-# Uso: docker compose -f docker-compose.yml -f docker-compose.cd.yml pull|up -d
-# ============================================================
-name: test15b-fullstack
-
+# CD (opcional). En la guía se REEMPLAZA `build` por `image` en backend.
+# Mi docker-compose.yml ya tiene `image` + `build`; este override solo fuerza la imagen Docker Hub.
+# `docker compose pull backend` + `docker compose up -d backend` funcionan sobre `docker-compose.yml`.
+# Este archivo permite usar `-f docker-compose.cd.yml` explícitamente.
 services:
-  test15b:
-    image: ${DOCKER_USERNAME}/backend-spring:latest   # Promo A: backend-spring
-    build: !reset null                                # quitar build local
+  backend:
+    image: ${DOCKER_USERNAME:-DaviDG2816}/backend-spring:latest
+    build: !reset null

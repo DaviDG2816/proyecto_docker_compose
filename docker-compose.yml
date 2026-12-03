@@ -1,82 +1,59 @@
 # ============================================================
-# Stack full-stack: Spring Boot (Java 21) + MySQL 8 + Nginx
-# PROMO A. Secrets/ports en .env ; redes internas ; volúmenes.
+# PROMO A - taller Docker Compose - CI - CD (bloques exactos)
+# Secrets en .env (MYSQL_ROOT_PASSWORD, MYSQL_PASSWORD, DOCKER_USERNAME)
 # ============================================================
-name: test15b-fullstack
-
 services:
-  # ---------- Base de datos ----------
   mysql-db:
     image: mysql:8.0
     container_name: mysql-db
-    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-test}
-      MYSQL_USER: ${MYSQL_USER:-test}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-test}
-      TZ: UTC
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: test
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
-      - "${MYSQL_PORT:-3308}:3306"
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - mysql_backup:/backup
       - ./mysql/init:/docker-entrypoint-initdb.d:ro
     networks:
-      - es_red-data
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 15s
-
-  # ---------- Backend Spring Boot ----------
-  test15b:
-    build:
-      context: ./test15b
-      dockerfile: Dockerfile
-    image: test15b:latest
-    container_name: test15b
+      - red-data
     restart: unless-stopped
+
+  backend:
+    build: ./test15b
+    image: ${DOCKER_USERNAME:-DaviDG2816}/backend-spring:latest
+    container_name: backend-spring
+    ports:
+      - "8090:8080"
     depends_on:
-      mysql-db:
-        condition: service_healthy
+      - mysql-db
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/${MYSQL_DATABASE:-test}
-      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-test}
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-test}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: none
-      SERVER_PORT: "8080"
-    ports:
-      - "${BACKEND_PORT:-8091}:8080"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/test
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
     networks:
-      - app_net
-      - es_red-data
-
-  # ---------- Frontend Nginx ----------
-  frontend:
-    build:
-      context: ./frontend_test
-      dockerfile: Dockerfile
-    image: frontend_test:latest
-    container_name: frontend
+      - red-app
+      - red-data
     restart: unless-stopped
-    depends_on:
-      - test15b
+
+  frontend:
+    build: ./frontend_test
+    container_name: frontend-html
     ports:
-      - "${FRONTEND_PORT:-8082}:80"
+      - "8081:80"
+    depends_on:
+      - backend
     networks:
-      - app_net
+      - red-app
+    restart: unless-stopped
 
-# ---------- Redes internas ----------
 networks:
-  app_net:        # frontend <-> backend
+  red-app:
     driver: bridge
-  es_red-data:    # backend <-> mysql-db   (nombre del taller; verificar)
+  red-data:
     driver: bridge
+    internal: true
 
-# ---------- Volúmenes ----------
 volumes:
   mysql_data:
-  mysql_backup:
