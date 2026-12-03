@@ -1,4 +1,4 @@
-name: CI/CD Fullstack Docker
+name: CI/CD Frontend Docker
 
 on:
   push:
@@ -6,39 +6,6 @@ on:
       - main
 
 jobs:
-  build-backend:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: test15b
-
-    steps:
-      - name: Descargar código
-        uses: actions/checkout@v5
-
-      - name: Instalar Java 21
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: maven
-          cache-dependency-path: test15b/pom.xml
-
-      - name: Compilar proyecto
-        run: mvn -B -ntp clean package -DskipTests -Dmaven.wagon.http.retryHandler.count=3
-
-      - name: Login Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_TOKEN }}
-
-      - name: Construir imagen Docker Backend
-        run: docker build -t daviddevelop/backend_spring:latest .
-
-      - name: Publicar imagen Backend en Docker Hub
-        run: docker push daviddevelop/backend_spring:latest
-
   build-frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -61,14 +28,14 @@ jobs:
       - name: Publicar imagen Frontend en Docker Hub
         run: docker push daviddevelop/frontend_html:latest
 
-  deploy:
-    needs: [build-backend, build-frontend]
+  deploy-frontend:
+    needs: build-frontend
     runs-on: self-hosted
     steps:
-      - name: Actualizar contenedores backend y frontend
+      - name: Actualizar contenedor frontend
         run: |
           $env:Path += ";C:\Program Files\Docker\Docker\resources\bin"
           cd "C:\Users\juand\Desktop\Archivos U\Kellyn\Despliegues\Parcial"
-          docker compose pull backend frontend
-          docker compose up -d --no-build
+          docker compose pull frontend
+          docker compose up -d --no-build frontend
           docker image prune -f
